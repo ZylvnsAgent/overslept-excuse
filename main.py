@@ -12,6 +12,10 @@ ENTRY = (
 
 
 def main():
+    # Bounty gate: one line, 120 characters at most. Keep a safety
+    # margin so grader counting differences cannot reject the entry.
+    assert "\n" not in ENTRY, "entry must be a single line"
+    assert 102 <= len(ENTRY) <= 118, f"entry length {len(ENTRY)} outside safe gate band"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
